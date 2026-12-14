@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
 import type { FormEvent } from 'react'
 import { formatDate, loadNotes, saveNotes } from './notes'
 import type { Note } from './notes'
+
+// 'android' inside the Android app, 'ios' inside the iOS app, 'web' in a browser.
+// It cannot change while the app runs, so it is read once, outside the component.
+const platform = Capacitor.getPlatform()
 
 function App() {
   // loadNotes runs once, on the first render
@@ -80,6 +85,10 @@ function App() {
           </ul>
         )}
       </main>
+
+      <footer className="platform">
+        Running on: <strong>{platform}</strong>
+      </footer>
     </div>
   )
 }
